@@ -22,12 +22,6 @@ export const venueData = {
   googleMapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d68883.4051314132!2d78.47514016613307!3d17.330559110808387!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcba3c68c819cd3%3A0x717a6ba13718fd72!2sss%20convention!5e1!3m2!1sen!2sin!4v1794985890352!5m2!1sen!2sin",
   googleMapsDirectionsUrl: "https://www.google.com/maps/dir/?api=1&destination=ss+convention&destination_place_id=0x3bcba3c68c819cd3:0x717a6ba13718fd72",
   googleMapsReviewUrl: "https://maps.app.goo.gl/LcwK5SbRe8q9vbk46",
-  // Verified customer reviews array — populated strictly with genuine guest testimonials.
-  googleReviews: {
-    averageRating: null,
-    totalCount: 0,
-    items: []
-  },
   capacity: {
     agasthya: 400,
     vasishta: 600,
