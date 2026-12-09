@@ -10,7 +10,13 @@ import { venueData } from '../data/venueData';
 import { cateringMenus } from '../data/menusData';
 import CateringSelector from '../components/CateringSelector';
 import { telLink } from '../lib/contact';
-import { Users, Snowflake, Maximize2, Calendar, Phone, CheckCircle2, ArrowRight, ChevronLeft, ChevronRight, Sparkles, ShieldCheck, DoorClosed, Volume2, Lightbulb, Zap, UtensilsCrossed, Car, Accessibility, Flame, Droplets, HelpCircle, Eye, Building, Compass } from 'lucide-react';
+import {
+  getLocalTodayIso,
+  validateEnquiryFields,
+  buildEnquiryPayloads,
+  dispatchEnquiryEmail,
+} from '../lib/enquiry';
+import { Users, Snowflake, Maximize2, Calendar, Phone, Mail, CheckCircle2, AlertCircle, MessageSquare, ArrowRight, ChevronLeft, ChevronRight, Sparkles, ShieldCheck, DoorClosed, Volume2, Lightbulb, Zap, UtensilsCrossed, Car, Accessibility, Flame, Droplets, HelpCircle, Eye, Building, Compass } from 'lucide-react';
 
 // Icon Map for dynamic amenities
 const iconMap = {
@@ -53,7 +59,10 @@ export default function HallDetailPage({ onOpenLightbox }) {
     menuId: cateringMenus.nonVeg[1].id,
     notes: ''
   });
+  const [formErrors, setFormErrors] = useState({});
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submittedLinks, setSubmittedLinks] = useState(null);
+  const today = getLocalTodayIso();
 
   // Carousel Slide State & Mobile Swipe Handling
   const [activeSlide, setActiveSlide] = useState(0);
@@ -103,38 +112,85 @@ export default function HallDetailPage({ onOpenLightbox }) {
 
   // Handle Form Change
   const handleInputChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    const { name: fieldName, value } = e.target;
+    setFormData((prev) => ({ ...prev, [fieldName]: value }));
+    setFormErrors((prev) => {
+      if (!prev[fieldName]) return prev;
+      const next = { ...prev };
+      delete next[fieldName];
+      return next;
+    });
   };
 
-  // Handle Enquiry Submit via WhatsApp / Direct
+  // Handle Enquiry Submit via WhatsApp & Gmail
   const handleEnquirySubmit = (e) => {
     e.preventDefault();
-    if (!formData.name || !formData.phone) {
-      alert('Please provide your name and contact phone number.');
+    const activeMenuList = cateringMenus[formData.diet] || cateringMenus.nonVeg;
+    const selectedMenu = activeMenuList.find((m) => m.id === formData.menuId) || activeMenuList[0];
+
+    const validation = validateEnquiryFields({
+      name: formData.name,
+      phone: formData.phone,
+      eventType: formData.eventType,
+      customEventType: formData.customEventType,
+      date: formData.eventDate,
+      guests: formData.guestCount,
+      hallName: hall.name,
+      menuTitle: selectedMenu?.title,
+    });
+
+    if (!validation.isValid) {
+      const mappedErrors = { ...validation.errors };
+      if (mappedErrors.date) {
+        mappedErrors.eventDate = mappedErrors.date;
+        delete mappedErrors.date;
+      }
+      if (mappedErrors.guests) {
+        mappedErrors.guestCount = mappedErrors.guests;
+        delete mappedErrors.guests;
+      }
+      setFormErrors(mappedErrors);
+      setIsSubmitted(false);
+      setSubmittedLinks(null);
+      const targetName = validation.firstErrorKey === 'date' ? 'eventDate' : validation.firstErrorKey === 'guests' ? 'guestCount' : validation.firstErrorKey;
+      const el = document.querySelector(`#enquiry-section [name="${targetName}"]`);
+      el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el?.focus?.();
       return;
     }
 
-    const resolvedEventType = formData.eventType === 'Other'
-      ? (formData.customEventType.trim() || 'Other Function')
-      : formData.eventType;
-    const activeMenuList = cateringMenus[formData.diet] || cateringMenus.nonVeg;
-    const selectedMenu = activeMenuList.find((m) => m.id === formData.menuId) || activeMenuList[0];
+    setFormErrors({});
     const dietaryLabel = formData.diet === 'veg' ? 'Veg (Pure Vegetarian)' : 'Non-Veg';
+    const hallLabel = `${hall.name} (${hall.capacityDisplay})`;
+    const cateringLabel = `${selectedMenu.title} (Min ${selectedMenu.minPax} Pax)`;
 
-    const message = `*SS Convention Hall Enquiry - ${hall.name}*\n\n` +
-      `• *Name:* ${formData.name}\n` +
-      `• *Phone:* ${formData.phone}\n` +
-      `• *Selected Hall:* ${hall.name} (${hall.capacityDisplay})\n` +
-      `• *Event Type:* ${resolvedEventType}\n` +
-      `• *Expected Date:* ${formData.eventDate || 'To be decided'}\n` +
-      `• *Expected Guests:* ${formData.guestCount}\n` +
-      `• *Dietary Preference:* ${dietaryLabel}\n` +
-      `• *Preferred Catering:* ${selectedMenu.title} (Min ${selectedMenu.minPax} Pax)\n` +
-      `• *Special Notes:* ${formData.notes || 'None'}\n\n` +
-      `Please provide availability and a royal booking estimate.`;
+    const payloads = buildEnquiryPayloads({
+      name: validation.cleanName,
+      phone: validation.cleanPhone,
+      occasion: validation.resolvedOccasion,
+      guests: validation.parsedGuests,
+      hallLabel,
+      date: formData.eventDate,
+      dietaryLabel,
+      cateringLabel,
+      notes: formData.notes,
+    });
 
-    const whatsappUrl = `https://wa.me/${venueData.whatsappNumber || venueData.phones[0].raw}?text=${encodeURIComponent(message)}`;
-    window.open(whatsappUrl, '_blank');
+    dispatchEnquiryEmail({
+      name: validation.cleanName,
+      phone: validation.cleanPhone,
+      occasion: validation.resolvedOccasion,
+      guests: validation.parsedGuests,
+      hallLabel,
+      date: formData.eventDate,
+      dietaryLabel,
+      cateringLabel,
+      notes: formData.notes,
+      emailSubject: payloads.emailSubject,
+    });
+
+    window.open(payloads.whatsappUrl, '_blank', 'noopener,noreferrer');
+    setSubmittedLinks(payloads);
     setIsSubmitted(true);
   };
 
@@ -757,17 +813,39 @@ export default function HallDetailPage({ onOpenLightbox }) {
                   Enquiry Dispatched Successfully!
                 </h3>
                 <p className="text-amber-100/90 text-sm max-w-md mx-auto">
-                  Your enquiry has been transmitted via WhatsApp to our venue coordinators. We will respond promptly with date confirmation and pricing details.
+                  Your enquiry has been transmitted toward WhatsApp and {venueData.email}. We will respond promptly with date confirmation and pricing details.
                 </p>
-                <button
-                  onClick={() => setIsSubmitted(false)}
-                  className="px-6 py-2.5 rounded-full border border-amber-300 text-amber-300 text-xs uppercase font-bold tracking-wider hover:bg-white/10 transition-all"
-                >
-                  Submit Another Enquiry
-                </button>
+                <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                  {submittedLinks && (
+                    <>
+                      <a
+                        href={submittedLinks.whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-6 py-2.5 rounded-full border border-amber-300 text-amber-300 text-xs uppercase font-bold tracking-wider hover:bg-white/10 transition-all inline-flex items-center gap-2"
+                      >
+                        <MessageSquare className="w-3.5 h-3.5" /> Open WhatsApp
+                      </a>
+                      <a
+                        href={submittedLinks.gmailComposeUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-6 py-2.5 rounded-full border border-amber-300 text-amber-300 text-xs uppercase font-bold tracking-wider hover:bg-white/10 transition-all inline-flex items-center gap-2"
+                      >
+                        <Mail className="w-3.5 h-3.5" /> Send via Gmail
+                      </a>
+                    </>
+                  )}
+                  <button
+                    onClick={() => setIsSubmitted(false)}
+                    className="px-6 py-2.5 rounded-full border border-white/30 text-white text-xs uppercase font-bold tracking-wider hover:bg-white/10 transition-all cursor-pointer"
+                  >
+                    Submit Another Enquiry
+                  </button>
+                </div>
               </div>
             ) : (
-              <form onSubmit={handleEnquirySubmit} className="space-y-6">
+              <form noValidate onSubmit={handleEnquirySubmit} className="space-y-6">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   {/* Name */}
                   <div>
@@ -781,30 +859,46 @@ export default function HallDetailPage({ onOpenLightbox }) {
                       value={formData.name}
                       onChange={handleInputChange}
                       placeholder="e.g. Ramesh Chandra"
-                      className="w-full px-4 py-3 rounded-xl bg-black/40 border border-[#D4AF37]/40 text-white placeholder-amber-100/40 focus:outline-none focus:border-amber-400 transition-colors text-sm"
+                      aria-invalid={Boolean(formErrors.name)}
+                      className={`w-full px-4 py-3 rounded-xl bg-black/40 border ${formErrors.name ? 'border-rose-400' : 'border-[#D4AF37]/40'} text-white placeholder-amber-100/40 focus:outline-none focus:border-amber-400 transition-colors text-sm`}
                     />
+                    {formErrors.name && (
+                      <p role="alert" className="mt-1.5 text-xs text-rose-300 flex items-center gap-1.5">
+                        <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" />
+                        <span>{formErrors.name}</span>
+                      </p>
+                    )}
                   </div>
 
                   {/* Phone */}
                   <div>
                     <label className="block text-xs font-bold text-amber-200 uppercase tracking-wider mb-2">
-                      Phone Number (WhatsApp) *
+                      Phone Number (10 Digits) *
                     </label>
                     <input
                       type="tel"
                       name="phone"
                       required
+                      maxLength={15}
+                      inputMode="numeric"
                       value={formData.phone}
                       onChange={handleInputChange}
-                      placeholder="+91 98765 43210"
-                      className="w-full px-4 py-3 rounded-xl bg-black/40 border border-[#D4AF37]/40 text-white placeholder-amber-100/40 focus:outline-none focus:border-amber-400 transition-colors text-sm"
+                      placeholder="98765 43210"
+                      aria-invalid={Boolean(formErrors.phone)}
+                      className={`w-full px-4 py-3 rounded-xl bg-black/40 border ${formErrors.phone ? 'border-rose-400' : 'border-[#D4AF37]/40'} text-white placeholder-amber-100/40 focus:outline-none focus:border-amber-400 transition-colors text-sm`}
                     />
+                    {formErrors.phone && (
+                      <p role="alert" className="mt-1.5 text-xs text-rose-300 flex items-center gap-1.5">
+                        <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" />
+                        <span>{formErrors.phone}</span>
+                      </p>
+                    )}
                   </div>
 
                   {/* Event Type */}
                   <div>
                     <label className="block text-xs font-bold text-amber-200 uppercase tracking-wider mb-2">
-                      Occasion / Event Category
+                      Occasion / Event Category *
                     </label>
                     <select
                       name="eventType"
@@ -827,15 +921,24 @@ export default function HallDetailPage({ onOpenLightbox }) {
                   {/* Expected Date */}
                   <div>
                     <label className="block text-xs font-bold text-amber-200 uppercase tracking-wider mb-2">
-                      Preferred Date
+                      Preferred Date *
                     </label>
                     <input
                       type="date"
                       name="eventDate"
+                      required
+                      min={today}
                       value={formData.eventDate}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-3 rounded-xl bg-[#28040B] border border-[#D4AF37]/40 text-white focus:outline-none focus:border-amber-400 transition-colors text-sm"
+                      aria-invalid={Boolean(formErrors.eventDate)}
+                      className={`w-full px-4 py-3 rounded-xl bg-[#28040B] border ${formErrors.eventDate ? 'border-rose-400' : 'border-[#D4AF37]/40'} text-white focus:outline-none focus:border-amber-400 transition-colors text-sm`}
                     />
+                    {formErrors.eventDate && (
+                      <p role="alert" className="mt-1.5 text-xs text-rose-300 flex items-center gap-1.5">
+                        <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" />
+                        <span>{formErrors.eventDate}</span>
+                      </p>
+                    )}
                   </div>
 
                   {formData.eventType === 'Other' && (
@@ -850,24 +953,41 @@ export default function HallDetailPage({ onOpenLightbox }) {
                         value={formData.customEventType}
                         onChange={handleInputChange}
                         placeholder="e.g. Naming Ceremony, Anniversary, Upanayanam"
-                        className="w-full px-4 py-3 rounded-xl bg-black/40 border border-[#D4AF37]/40 text-white placeholder-amber-100/40 focus:outline-none focus:border-amber-400 transition-colors text-sm"
+                        aria-invalid={Boolean(formErrors.customEventType)}
+                        className={`w-full px-4 py-3 rounded-xl bg-black/40 border ${formErrors.customEventType ? 'border-rose-400' : 'border-[#D4AF37]/40'} text-white placeholder-amber-100/40 focus:outline-none focus:border-amber-400 transition-colors text-sm`}
                       />
+                      {formErrors.customEventType && (
+                        <p role="alert" className="mt-1.5 text-xs text-rose-300 flex items-center gap-1.5">
+                          <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" />
+                          <span>{formErrors.customEventType}</span>
+                        </p>
+                      )}
                     </div>
                   )}
 
                   {/* Guest Count */}
                   <div>
                     <label className="block text-xs font-bold text-amber-200 uppercase tracking-wider mb-2">
-                      Expected Guest Count
+                      Expected Guest Count *
                     </label>
                     <input
-                      type="text"
+                      type="number"
                       name="guestCount"
+                      min={1}
+                      max={600}
+                      required
                       value={formData.guestCount}
                       onChange={handleInputChange}
-                      placeholder={`e.g. ${hall.maxCapacity || 400} Guests`}
-                      className="w-full px-4 py-3 rounded-xl bg-black/40 border border-[#D4AF37]/40 text-white placeholder-amber-100/40 focus:outline-none focus:border-amber-400 transition-colors text-sm"
+                      placeholder={`e.g. ${hall.maxCapacity || 400}`}
+                      aria-invalid={Boolean(formErrors.guestCount)}
+                      className={`w-full px-4 py-3 rounded-xl bg-black/40 border ${formErrors.guestCount ? 'border-rose-400' : 'border-[#D4AF37]/40'} text-white placeholder-amber-100/40 focus:outline-none focus:border-amber-400 transition-colors text-sm`}
                     />
+                    {formErrors.guestCount && (
+                      <p role="alert" className="mt-1.5 text-xs text-rose-300 flex items-center gap-1.5">
+                        <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" />
+                        <span>{formErrors.guestCount}</span>
+                      </p>
+                    )}
                   </div>
 
                   {/* Selected Hall Indicator */}
@@ -912,12 +1032,19 @@ export default function HallDetailPage({ onOpenLightbox }) {
                 </div>
 
                 {/* Submit Buttons */}
+                {Object.keys(formErrors).length > 0 && (
+                  <div role="alert" className="p-3.5 rounded-xl bg-rose-950/70 border border-rose-400/50 text-rose-200 text-xs flex items-center gap-2">
+                    <AlertCircle className="w-4 h-4 text-rose-300 flex-shrink-0" />
+                    <span>Please fill all required fields (Full Name, 10-digit Mobile Number, and Preferred Date) before sending.</span>
+                  </div>
+                )}
+
                 <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4">
                   <button
                     type="submit"
-                    className="w-full sm:w-auto px-10 py-4 rounded-full bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 text-[#3D0A14] font-cinzel font-bold text-xs sm:text-sm tracking-[0.16em] uppercase shadow-2xl hover:scale-105 transition-all flex items-center justify-center gap-2"
+                    className="w-full sm:w-auto px-10 py-4 rounded-full bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 text-[#3D0A14] font-cinzel font-bold text-xs sm:text-sm tracking-[0.16em] uppercase shadow-2xl hover:scale-105 transition-all flex items-center justify-center gap-2 cursor-pointer"
                   >
-                    <span>Send Enquiry via WhatsApp</span>
+                    <span>Send Enquiry via WhatsApp &amp; Gmail</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
 

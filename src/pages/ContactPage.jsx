@@ -1,10 +1,16 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { MapPin, Phone, Clock, Car, Navigation, Copy, Check, ExternalLink, MessageSquare, Minus, Plus } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, Car, Navigation, Copy, Check, ExternalLink, MessageSquare, Minus, Plus, AlertCircle, CheckCircle2 } from 'lucide-react';
 import SEO from '../components/SEO';
 import { venueData } from '../data/venueData';
 import { instagramLink } from '../lib/contact';
+import {
+  getLocalTodayIso,
+  validateEnquiryFields,
+  buildEnquiryPayloads,
+  dispatchEnquiryEmail,
+} from '../lib/enquiry';
 import { InstagramIcon } from '../components/BrandIcons';
 import Reveal from '../components/Reveal';
 import SectionHeader from '../components/SectionHeader';
@@ -67,11 +73,22 @@ export default function ContactPage() {
   const [diet, setDiet] = useState('nonVeg');
   const [menuId, setMenuId] = useState(cateringMenus.nonVeg[1].id);
   const [copied, setCopied] = useState(false);
+  const [errors, setErrors] = useState({});
+  const [submittedLinks, setSubmittedLinks] = useState(null);
 
   const hall = HALL_OPTIONS.find((h) => h.id === selectedHallId) || HALL_OPTIONS[0];
   const activeMenuList = cateringMenus[diet] || cateringMenus.nonVeg;
   const selectedMenu = activeMenuList.find((m) => m.id === menuId) || activeMenuList[0];
-  const today = new Date().toISOString().split('T')[0];
+  const today = getLocalTodayIso();
+
+  const clearError = (key) => {
+    setErrors((prev) => {
+      if (!prev[key]) return prev;
+      const next = { ...prev };
+      delete next[key];
+      return next;
+    });
+  };
 
   const handleGuestsDelta = (delta) => {
     setGuests((prev) => {
@@ -79,11 +96,13 @@ export default function ContactPage() {
       setSelectedHallId(recommendHallId(next));
       return next;
     });
+    clearError('guests');
   };
 
   const handleSelectHall = (option) => {
     setSelectedHallId(option.id);
     setGuests((prev) => (prev > option.max ? option.max : prev));
+    clearError('hall');
   };
 
   const copyAddress = () => {
@@ -95,18 +114,66 @@ export default function ContactPage() {
 
   const submit = (e) => {
     e.preventDefault();
+    const validation = validateEnquiryFields({
+      name,
+      phone,
+      eventType,
+      customEventType,
+      date,
+      guests,
+      hallName: hall?.name,
+      slot,
+      menuTitle: selectedMenu?.title,
+    });
+
+    if (!validation.isValid) {
+      setErrors(validation.errors);
+      setSubmittedLinks(null);
+      const firstFieldEl = document.querySelector(`[data-enquiry-field="${validation.firstErrorKey}"]`);
+      firstFieldEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      firstFieldEl?.focus?.();
+      return;
+    }
+
+    setErrors({});
     import('canvas-confetti')
       .then((m) => {
         const confetti = m.default || m;
         confetti({ particleCount: 90, spread: 95, origin: { y: 0.6 }, colors: ['#FFDF73', '#D4AF37', '#FFF9E6', '#FFD700', '#E63946'] });
       })
       .catch(() => {});
-    const resolvedOccasion = eventType === 'Other' ? (customEventType.trim() || 'Other Function') : eventType;
+
     const dietaryLabel = diet === 'veg' ? 'Veg (Pure Vegetarian)' : 'Non-Veg';
-    const message = `Namaste SS Convention Hall Management,\n\nI would like to inquire about booking my event:\n• Host Name: ${name || 'Valued Guest'}\n• Contact Number: ${phone || 'Not provided'}\n• Occasion: ${resolvedOccasion}\n• Expected Guests: ${guests} Pax\n• Selected Hall: ${hall.name} (${hall.capacity})\n• Preferred Date: ${date || 'Date to be discussed'}\n• Time Slot: ${slot}\n• Dietary Preference: ${dietaryLabel}\n• Preferred Catering: ${selectedMenu.title} (Min ${selectedMenu.minPax} Pax)\n\nPlease verify auspicious date availability and provide the complete quotation and package brochure. Thank you!`;
-    setTimeout(() => {
-      window.open(`https://wa.me/${venueData.whatsappNumber}?text=${encodeURIComponent(message)}`, '_blank');
-    }, 350);
+    const hallLabel = `${hall.name} (${hall.capacity})`;
+    const cateringLabel = `${selectedMenu.title} (Min ${selectedMenu.minPax} Pax)`;
+
+    const payloads = buildEnquiryPayloads({
+      name: validation.cleanName,
+      phone: validation.cleanPhone,
+      occasion: validation.resolvedOccasion,
+      guests: validation.parsedGuests,
+      hallLabel,
+      date,
+      slot,
+      dietaryLabel,
+      cateringLabel,
+    });
+
+    dispatchEnquiryEmail({
+      name: validation.cleanName,
+      phone: validation.cleanPhone,
+      occasion: validation.resolvedOccasion,
+      guests: validation.parsedGuests,
+      hallLabel,
+      date,
+      slot,
+      dietaryLabel,
+      cateringLabel,
+      emailSubject: payloads.emailSubject,
+    });
+
+    window.open(payloads.whatsappUrl, '_blank', 'noopener,noreferrer');
+    setSubmittedLinks(payloads);
   };
 
   return (
@@ -152,26 +219,70 @@ export default function ContactPage() {
             <h2 className="font-cinzel text-2xl sm:text-3xl font-bold tracking-wide">Booking enquiry</h2>
             <div className="mt-3 h-px w-20 bg-gradient-to-r from-[#C5A059] to-transparent" />
 
-            <form onSubmit={submit} className="mt-8 space-y-7">
+            <form noValidate onSubmit={submit} className="mt-8 space-y-7">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <label className="block">
-                  <span className="text-xs tracking-[0.2em] uppercase text-amber-300">Your name</span>
-                  <input className={`${field} mt-2`} value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Ramesh Reddy" autoComplete="name" />
+                  <span className="text-xs tracking-[0.2em] uppercase text-amber-300">Your name *</span>
+                  <input
+                    data-enquiry-field="name"
+                    type="text"
+                    required
+                    value={name}
+                    onChange={(e) => {
+                      setName(e.target.value);
+                      clearError('name');
+                    }}
+                    placeholder="e.g. Ramesh Reddy"
+                    autoComplete="name"
+                    aria-invalid={Boolean(errors.name)}
+                    className={`${field} mt-2 ${errors.name ? 'border-rose-400 focus:border-rose-400' : ''}`}
+                  />
+                  {errors.name && (
+                    <p role="alert" className="mt-1.5 text-xs text-rose-300 flex items-center gap-1.5">
+                      <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" />
+                      <span>{errors.name}</span>
+                    </p>
+                  )}
                 </label>
                 <label className="block">
-                  <span className="text-xs tracking-[0.2em] uppercase text-amber-300">Mobile number</span>
-                  <input className={`${field} mt-2`} value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="e.g. 98765 43210" inputMode="tel" autoComplete="tel" />
+                  <span className="text-xs tracking-[0.2em] uppercase text-amber-300">Mobile number (10 digits) *</span>
+                  <input
+                    data-enquiry-field="phone"
+                    type="tel"
+                    required
+                    maxLength={15}
+                    value={phone}
+                    onChange={(e) => {
+                      setPhone(e.target.value);
+                      clearError('phone');
+                    }}
+                    placeholder="e.g. 98765 43210"
+                    inputMode="numeric"
+                    autoComplete="tel"
+                    aria-invalid={Boolean(errors.phone)}
+                    className={`${field} mt-2 ${errors.phone ? 'border-rose-400 focus:border-rose-400' : ''}`}
+                  />
+                  {errors.phone && (
+                    <p role="alert" className="mt-1.5 text-xs text-rose-300 flex items-center gap-1.5">
+                      <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" />
+                      <span>{errors.phone}</span>
+                    </p>
+                  )}
                 </label>
               </div>
 
               <fieldset>
-                <legend className="text-xs tracking-[0.2em] uppercase text-amber-300 mb-3">Occasion</legend>
+                <legend className="text-xs tracking-[0.2em] uppercase text-amber-300 mb-3">Occasion *</legend>
                 <div className="flex flex-wrap gap-2">
                   {eventTypes.map((t) => (
                     <button
                       key={t}
                       type="button"
-                      onClick={() => setEventType(t)}
+                      onClick={() => {
+                        setEventType(t);
+                        clearError('eventType');
+                        if (t !== 'Other') clearError('customEventType');
+                      }}
                       aria-pressed={eventType === t}
                       className={`px-4 py-2 rounded-full text-sm border transition-colors cursor-pointer ${
                         eventType === t
@@ -186,25 +297,54 @@ export default function ContactPage() {
                 {eventType === 'Other' && (
                   <div className="mt-3 animate-panel-drop">
                     <input
+                      data-enquiry-field="customEventType"
                       type="text"
                       required
                       value={customEventType}
-                      onChange={(e) => setCustomEventType(e.target.value)}
+                      onChange={(e) => {
+                        setCustomEventType(e.target.value);
+                        clearError('customEventType');
+                      }}
                       placeholder="Write your occasion (e.g. Half-Saree, Anniversary)"
                       aria-label="Custom occasion or function name"
-                      className={field}
+                      aria-invalid={Boolean(errors.customEventType)}
+                      className={`${field} ${errors.customEventType ? 'border-rose-400 focus:border-rose-400' : ''}`}
                     />
+                    {errors.customEventType && (
+                      <p role="alert" className="mt-1.5 text-xs text-rose-300 flex items-center gap-1.5">
+                        <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" />
+                        <span>{errors.customEventType}</span>
+                      </p>
+                    )}
                   </div>
                 )}
               </fieldset>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <label className="block">
-                  <span className="text-xs tracking-[0.2em] uppercase text-amber-300">Preferred date</span>
-                  <input type="date" min={today} className={`${field} mt-2`} value={date} onChange={(e) => setDate(e.target.value)} />
+                  <span className="text-xs tracking-[0.2em] uppercase text-amber-300">Preferred date *</span>
+                  <input
+                    data-enquiry-field="date"
+                    type="date"
+                    required
+                    min={today}
+                    value={date}
+                    onChange={(e) => {
+                      setDate(e.target.value);
+                      clearError('date');
+                    }}
+                    aria-invalid={Boolean(errors.date)}
+                    className={`${field} mt-2 ${errors.date ? 'border-rose-400 focus:border-rose-400' : ''}`}
+                  />
+                  {errors.date && (
+                    <p role="alert" className="mt-1.5 text-xs text-rose-300 flex items-center gap-1.5">
+                      <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" />
+                      <span>{errors.date}</span>
+                    </p>
+                  )}
                 </label>
                 <div>
-                  <span className="text-xs tracking-[0.2em] uppercase text-amber-300">Guests</span>
+                  <span className="text-xs tracking-[0.2em] uppercase text-amber-300">Guests *</span>
                   <div className="mt-2 flex items-center justify-between rounded-xl border border-[#D4AF37]/35 bg-[#3D0A14] px-2 py-1.5">
                     <button type="button" aria-label="Fewer guests" onClick={() => handleGuestsDelta(-25)} className="w-10 h-10 rounded-lg hover:bg-[#5A1322] flex items-center justify-center">
                       <Minus className="w-4 h-4" />
@@ -221,7 +361,7 @@ export default function ContactPage() {
               </div>
 
               <fieldset>
-                <legend className="text-xs tracking-[0.2em] uppercase text-amber-300 mb-3">Preferred hall</legend>
+                <legend className="text-xs tracking-[0.2em] uppercase text-amber-300 mb-3">Preferred hall *</legend>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   {HALL_OPTIONS.map((option) => (
                     <button
@@ -243,7 +383,7 @@ export default function ContactPage() {
               </fieldset>
 
               <fieldset>
-                <legend className="text-xs tracking-[0.2em] uppercase text-amber-300 mb-3">Time slot</legend>
+                <legend className="text-xs tracking-[0.2em] uppercase text-amber-300 mb-3">Time slot *</legend>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   {slots.map((s) => (
                     <button
@@ -273,10 +413,49 @@ export default function ContactPage() {
                 selectClassName={field}
               />
 
+              {Object.keys(errors).length > 0 && (
+                <div role="alert" className="p-3.5 rounded-xl bg-rose-950/70 border border-rose-400/50 text-rose-200 text-xs flex items-center gap-2">
+                  <AlertCircle className="w-4 h-4 text-rose-300 flex-shrink-0" />
+                  <span>Please complete all required fields above (valid 10-digit mobile number and preferred date) before sending.</span>
+                </div>
+              )}
+
               <button type="submit" className="btn-gold w-full sm:w-auto">
-                <MessageSquare className="w-4 h-4" /> Send enquiry on WhatsApp
+                <MessageSquare className="w-4 h-4" /> Send enquiry via WhatsApp &amp; Gmail
               </button>
-              <p className="text-xs text-mocha">This opens WhatsApp with your details filled in. Nothing is stored on this website.</p>
+
+              {submittedLinks && (
+                <div className="p-4 rounded-2xl bg-emerald-950/50 border border-emerald-400/40 space-y-3 animate-panel-drop">
+                  <div className="flex items-start gap-2.5 text-xs sm:text-sm text-emerald-200">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
+                    <span>
+                      Enquiry submitted to <strong>{venueData.email}</strong> and opened in WhatsApp. You can also send directly via Gmail below:
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap gap-2.5">
+                    <a
+                      href={submittedLinks.whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-outline-gold !py-2 !px-4 !text-xs"
+                    >
+                      <MessageSquare className="w-3.5 h-3.5" /> Open WhatsApp
+                    </a>
+                    <a
+                      href={submittedLinks.gmailComposeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-outline-gold !py-2 !px-4 !text-xs"
+                    >
+                      <Mail className="w-3.5 h-3.5" /> Send via Gmail
+                    </a>
+                  </div>
+                </div>
+              )}
+
+              <p className="text-xs text-mocha">
+                All fields marked * are required. Submitting dispatches your enquiry to WhatsApp &amp; {venueData.email}.
+              </p>
             </form>
           </Reveal>
 
@@ -310,6 +489,15 @@ export default function ContactPage() {
                       {p.primary && <span className="ml-2 text-[10px] px-2 py-0.5 rounded-full bg-amber-400 text-[#3D0A14] font-bold">Primary</span>}
                     </a>
                   ))}
+                </div>
+              </div>
+
+              <div className="flex gap-4">
+                <Mail className="w-5 h-5 text-amber-300 flex-shrink-0 mt-1" />
+                <div>
+                  <a href={`mailto:${venueData.email}`} className="text-sm font-semibold text-latte hover:text-amber-300 transition-colors break-all">
+                    {venueData.email}
+                  </a>
                 </div>
               </div>
 

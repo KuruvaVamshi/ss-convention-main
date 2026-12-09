@@ -8,6 +8,7 @@ export const venueData = {
   ],
   whatsappNumber: "918985700044",
   whatsapp: { raw: "918985700044", display: "+91 89857 00044" },
+  email: "ssconvention25@gmail.com",
   // Official Instagram profile URL shown in floating contact cluster, footer, and contact details.
   instagramUrl: "https://www.instagram.com/ss_convention_hall/",
   address: {
