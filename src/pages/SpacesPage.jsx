@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { motion, useReducedMotion, AnimatePresence } from 'framer-motion';
 import SEO from '../components/SEO';
 import { spacesData } from '../data/spacesData';
-import { Sparkles, Building, Users, Snowflake, ArrowRight, Eye, ChevronLeft, ChevronRight, X, Maximize2, Check, ShieldCheck, Zap, UtensilsCrossed, Car, DoorClosed, Layers, Calendar } from 'lucide-react';
+import { Sparkles, Building, Users, Snowflake, ArrowRight, Eye, ChevronLeft, ChevronRight, X, Maximize2, Check, ShieldCheck, Zap, UtensilsCrossed, Car, Lightbulb, Layers, Calendar } from 'lucide-react';
 import { WhatsAppButton, CallButton } from '../components/ContactButtons';
 import ResponsiveImage from '../components/ResponsiveImage';
 
@@ -394,26 +394,26 @@ const HALL_META = {
     hallBadge: 'Royal Sangeet & Reception Hall · 1st Floor',
     capacityPill: 'Maximum 400 Guests',
     caption: 'Chandelier Perspective & Moving Head Theatrical Stage Lighting',
-    chips: ['3,800 Sq.Ft', 'Maximum 400 Guests', 'Acoustic Ceiling', 'Central Multi-Zone A/C', '1 VIP Green Room'],
+    chips: ['4,850 Sq.Ft', 'Maximum 400 Guests', '24 ft Stage', '12 ft Acoustic Ceiling', 'Central Multi-Zone A/C'],
     counters: [
       { label: 'Maximum Capacity', target: 400, suffix: ' Guests', icon: Users },
-      { label: 'Floor Area', target: 3800, suffix: ' sq.ft', icon: Building },
-      { label: 'Stage Width', target: 28, suffix: ' ft', icon: Sparkles },
-      { label: 'Ceiling Height', target: 14, suffix: ' ft', icon: Layers }
+      { label: 'Floor Area', target: 4850, suffix: ' sq.ft', icon: Building },
+      { label: 'Stage Width', target: 24, suffix: ' ft', icon: Sparkles },
+      { label: 'Ceiling Height', target: 12, suffix: ' ft', icon: Layers }
     ],
-    area: '3,800',
-    soundLabel: 'Acoustics & Lighting',
+    area: '4,850',
+    soundLabel: 'Acoustic Treatment',
     specKey: 'acoustics',
     specFallback: {
-      ceilingHeight: '14 ft clear height with linear LED profiles',
-      stageDimensions: '28 ft (W) × 14 ft (D) × 2.5 ft (H) – DJ console & dance choreography',
+      ceilingHeight: '12 ft clear height with linear LED profiles',
+      stageDimensions: '24 ft wide elevated stage – DJ console & dance choreography',
       cooling: 'Central multi-zone climate control with rapid dance-floor cooling',
       flooring: 'Polished Italian-style vitrified tiles for seamless dance performances',
-      greenRooms: '1 Executive VIP Air-Conditioned Green Room with attached vanity',
-      sound: 'Studio-tuned acoustic false ceiling with DMX intelligent wash fixtures'
+      lighting: 'Multi-directional warm white LED wash fixtures and moving head stage lighting',
+      sound: 'Studio-tuned acoustic treatment optimized for live music and DJ sets'
     },
-    carouselEyebrow: 'HALL AGASTHYA · SANGEET & RECEPTION EXHIBITION',
-    carouselText: 'Explore contemporary sangeet stages, neon floral arches, pastel boho setups, and dynamic event lighting designed in Hall Agasthya.',
+    carouselEyebrow: 'HALL AGASTHYA · SANGEET, RECEPTION & CELEBRATION EXHIBITION',
+    carouselText: 'Explore contemporary sangeet stages, neon floral backdrops, haldi setups, and milestone birthday & cradle themes inside Hall Agasthya.',
     companionPhotos: [
       {
         src: '/assets/04_hall_agasthya/hall_agasthya_center_aisle_stage_view_03.jpeg',
@@ -437,41 +437,41 @@ const HALL_META = {
     hallBadge: 'Grand Kalyana Mandapam · 2nd Floor',
     capacityPill: 'Maximum 600 Guests',
     caption: 'Double-Tier Golden Crystal Chandeliers & 70-ft Auspicious Bridal Aisle',
-    chips: ['5,500+ Sq.Ft', 'Maximum 600 Guests', 'Central Cassette A/C', '70-ft Bridal Aisle', '2 VIP Bride/Groom Suites'],
+    chips: ['4,850 Sq.Ft', 'Maximum 600 Guests', '24 ft Stage', '12 ft Acoustic Ceiling', 'Central Cassette A/C'],
     counters: [
       { label: 'Maximum Capacity', target: 600, suffix: ' Guests', icon: Users },
-      { label: 'Floor Area', target: 5500, suffix: '+ sq.ft', icon: Building },
-      { label: 'Stage Width', target: 38, suffix: ' ft', icon: Sparkles },
-      { label: 'Ceiling Height', target: 16, suffix: ' ft', icon: Layers }
+      { label: 'Floor Area', target: 4850, suffix: ' sq.ft', icon: Building },
+      { label: 'Stage Width', target: 24, suffix: ' ft', icon: Sparkles },
+      { label: 'Ceiling Height', target: 12, suffix: ' ft', icon: Layers }
     ],
-    area: '5,500+',
+    area: '4,850',
     soundLabel: 'Power Backup & Sound',
     specKey: 'powerBackup',
     specFallback: {
-      ceilingHeight: '16 ft clear height with acoustic false ceiling',
-      stageDimensions: '38 ft (W) × 18 ft (D) × 3.5 ft (H) – fits 40-member photo groups',
+      ceilingHeight: '12 ft clear height with acoustic false ceiling',
+      stageDimensions: '24 ft wide ceremonial stage – mandap & family photography groups',
       cooling: 'Centralized Daikin Cassette A/C with high-CFM multi-point circulation',
       flooring: 'High-gloss Italian vitrified mirror-finish tiles with zero glare',
-      greenRooms: '2 Executive VIP AC Suites (Bride & Groom) with vanity & attached washrooms',
+      lighting: 'Double-tier golden crystal chandeliers & warm ambient LED coves',
       sound: '100% DG Generator backup with 0-second blackout auto-transfer'
     },
     carouselEyebrow: 'HALL VASISHTA · WEDDING DECOR EXHIBITION',
     carouselText: 'Explore authentic traditional mandaps, carved pillars, reception stages, chandeliers, and ceremonial settings designed in Hall Vasishta.',
     companionPhotos: [
       {
+        src: '/assets/05_hall_vasishta/hall_vasishta_auditorium_sofas_entrance_01.jpeg',
+        title: 'Auditorium & Entrance',
+        caption: 'S.S Convention Hall Vasishta entrance doors and royal VIP seating'
+      },
+      {
+        src: '/assets/05_hall_vasishta/hall_vasishta_stage_left_floral_mandap_04.jpeg',
+        title: 'Mandap & Seating',
+        caption: 'Traditional floral mandap setup facing dressed banquet chairs'
+      },
+      {
         src: '/assets/05_hall_vasishta/hall_vasishta_stage_right_reflection_02.jpeg',
         title: 'Stage & Reflections',
-        caption: 'High-gloss Italian vitrified reflections and Om mural'
-      },
-      {
-        src: '/assets/06_main_hall_seating/main_hall_seating_lotus_stage_backdrop_07.jpeg',
-        title: 'Lotus Stage Setup',
-        caption: 'Auspicious Lotus Stage Backdrop & Central Crystal Chandelier'
-      },
-      {
-        src: '/assets/06_main_hall_seating/main_hall_aisle_view_towards_stage.jpeg',
-        title: '70-Ft Bridal Walk',
-        caption: 'Regal central procession aisle looking towards the grand stage'
+        caption: 'High-gloss Italian vitrified reflections and sacred Om mural'
       }
     ]
   },
@@ -480,26 +480,26 @@ const HALL_META = {
     hallBadge: 'Milestone Celebrations & Boutique Banquet · 3rd Floor',
     capacityPill: 'Maximum 250 Guests',
     caption: 'Vertical Wood Slat Ceilings & Dedicated Milestone Celebration Stage',
-    chips: ['2,200 Sq.Ft', 'Maximum 250 Guests', 'Milestone Stage', 'Silent Cassette A/C', 'Family Waiting Lounge'],
+    chips: ['4,850 Sq.Ft', 'Maximum 250 Guests', '16 ft Stage', '12 ft Wood Slat Ceiling', 'Silent Cassette A/C'],
     counters: [
       { label: 'Maximum Capacity', target: 250, suffix: ' Guests', icon: Users },
-      { label: 'Floor Area', target: 2200, suffix: ' sq.ft', icon: Building },
-      { label: 'Stage Width', target: 20, suffix: ' ft', icon: Sparkles },
-      { label: 'Stage Depth', target: 12, suffix: ' ft', icon: Layers }
+      { label: 'Floor Area', target: 4850, suffix: ' sq.ft', icon: Building },
+      { label: 'Stage Width', target: 16, suffix: ' ft', icon: Sparkles },
+      { label: 'Ceiling Height', target: 12, suffix: ' ft', icon: Layers }
     ],
-    area: '2,200',
+    area: '4,850',
     soundLabel: 'Acoustics & Video',
     specKey: 'acoustics',
     specFallback: {
-      ceilingHeight: '12.5 ft clear height with architectural vertical wood slats',
-      stageDimensions: '20 ft (W) × 12 ft (D) × 2 ft (H) – dedicated cradle & cake platform',
+      ceilingHeight: '12 ft clear height with architectural vertical wood slats',
+      stageDimensions: '16 ft wide milestone stage – dedicated cradle & cake platform',
       cooling: 'Dual cassette air-conditioning engineered for whisper-silent operation',
       flooring: 'Premium non-slip vitrified tiles safe for elderly relatives & toddlers',
-      greenRooms: 'VIP waiting lounge with baby care conveniences & plush seating',
+      lighting: 'Warm architectural downlights, adjustable track spots & cake spotlight',
       sound: 'Linear wood ceiling dampening echo for crystal speech & family videos'
     },
     carouselEyebrow: 'HALL KOUNDINYA · CELEBRATION EXHIBITION',
-    carouselText: 'Explore authentic 1st birthday sunshine setups, traditional cradle ceremony (Barasala) lotus swings, and milestone family themes designed in Hall Koundinya.',
+    carouselText: 'Explore authentic Hall Koundinya interiors, central celebration aisles, and birthday stage settings designed inside the 3rd-floor hall.',
     companionPhotos: [
       {
         src: '/assets/06_hall_koundinya/hall_koundinya_mini_hall_stage_to_audience_02.jpeg',
@@ -509,12 +509,12 @@ const HALL_META = {
       {
         src: '/assets/06_hall_koundinya/hall_koundinya_mini_hall_sign_side_view_03.jpeg',
         title: 'Architectural View',
-        caption: 'Boutique wood slat styling with official architectural signage'
+        caption: 'Side perspective with official Hall Koundinya glass entrance signage'
       },
       {
-        src: '/assets/10_cradle_and_birthday_decor/stage_cradle_naming_ceremony_lotus_swing.jpeg',
-        title: 'Barasala Cradle Stage',
-        caption: 'Traditional lotus swing naming ceremony stage installation'
+        src: '/assets/06_main_hall_seating/mini_hall_seating_central_aisle_stage.jpeg',
+        title: 'Birthday Decor View',
+        caption: 'Dressed celebration seating aisle facing the Under The Sea stage in Hall Koundinya'
       }
     ]
   }
@@ -781,7 +781,7 @@ export default function SpacesPage({ onOpenLightbox }) {
       { label: 'Ceremony Stage', value: hall.specs?.stageDimensions || meta.specFallback.stageDimensions, icon: Sparkles },
       { label: 'Climate Control', value: hall.specs?.cooling || meta.specFallback.cooling, icon: Snowflake },
       { label: 'Flooring & Surface', value: hall.specs?.flooring || meta.specFallback.flooring, icon: Building },
-      { label: 'VIP Green Rooms', value: hall.specs?.greenRooms || meta.specFallback.greenRooms, icon: DoorClosed },
+      { label: 'Lighting & Fixtures', value: hall.specs?.lighting || meta.specFallback.lighting, icon: Lightbulb },
       { label: meta.soundLabel, value: hall.specs?.[meta.specKey] || meta.specFallback.sound, icon: Zap }
     ];
 

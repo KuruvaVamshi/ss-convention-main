@@ -18,42 +18,42 @@ export default function HeroStorytelling({ onOpenLightbox, isEntranceComplete = 
     {
       id: 'hall-agasthya',
       title: 'Hall Agasthya – Royal Sangeet & Reception Hall (Max 400 Guests)',
-      shortTitle: 'Hall Agasthya',
+      shortTitle: '01 · Hall Agasthya',
       badge: 'Max 400 Guests',
       src: '/assets/04_hall_agasthya/hall_agasthya_grand_hall_overview_02.jpeg',
-      desc: 'Contemporary chandeliers, acoustic false ceiling & stage lighting for up to 400 guests.'
+      desc: '1st Floor: Contemporary chandeliers, acoustic false ceiling & stage lighting for up to 400 guests.'
     },
     {
       id: 'hall-vasishta',
       title: 'Hall Vasishta – Grand Kalyana Mandapam (Max 600 Guests)',
-      shortTitle: 'Hall Vasishta',
+      shortTitle: '02 · Hall Vasishta',
       badge: 'Max 600 Guests',
       src: '/assets/06_main_hall_seating/main_hall_grand_overview_chandeliers_aisle.jpeg',
-      desc: 'Double-tier crystal chandeliers, Italian vitrified reflections & 70-ft bridal walk for up to 600 guests.'
-    },
-    {
-      id: 'dining-hall',
-      title: 'Royal Banquet Dining Hall (250+ Seats)',
-      shortTitle: 'Royal Banquet Floor',
-      badge: '250+ Seats',
-      src: '/assets/07_dining_hall/dining_hall_round_tables_maroon_gold.jpeg',
-      desc: 'Round banquet tables in royal maroon & gold damask with golden organza chair ties.'
-    },
-    {
-      id: 'entrance',
-      title: 'Grand Illuminated Palace Entrance & Facade',
-      shortTitle: 'Illuminated Palace Entrance',
-      badge: '40-ft Facade',
-      src: '/assets/04_exterior_and_entrance/entrance_grand_steps_illuminated_night.jpeg',
-      desc: 'Illuminated marble grand steps, 40-foot palace facade, and on-premise car parking.'
+      desc: '2nd Floor: Double-tier crystal chandeliers, Italian vitrified reflections & 70-ft bridal walk for up to 600 guests.'
     },
     {
       id: 'hall-koundinya',
       title: 'Hall Koundinya – Celebrations Hall (Max 250 Guests)',
-      shortTitle: 'Hall Koundinya',
+      shortTitle: '03 · Hall Koundinya',
       badge: 'Max 250 Guests',
       src: '/assets/06_hall_koundinya/hall_koundinya_mini_hall_aisle_stage_01.jpeg',
-      desc: 'Intimate boutique hall with wood slat ceiling, milestone stage & crisp acoustics for up to 250 guests.'
+      desc: '3rd Floor: Intimate celebrations hall with milestone stage & crisp acoustics for up to 250 guests.'
+    },
+    {
+      id: 'dining-hall',
+      title: 'Royal Banquet Dining Hall (250+ Seats)',
+      shortTitle: '04 · Dining Floor',
+      badge: '250+ Seats',
+      src: '/assets/07_dining_hall/dining_hall_round_tables_maroon_gold.jpeg',
+      desc: 'Separate dining floor with round banquet tables in royal maroon & gold damask and buffet stations.'
+    },
+    {
+      id: 'entrance',
+      title: 'Grand Illuminated Palace Entrance & Facade',
+      shortTitle: '05 · Palace Entrance',
+      badge: 'Grand Entrance',
+      src: '/assets/entrance/Illuminated Ganesha Convention Hall at Night.png',
+      desc: 'Illuminated palace facade, marble grand steps, and spacious on-premise car parking.'
     }
   ];
 

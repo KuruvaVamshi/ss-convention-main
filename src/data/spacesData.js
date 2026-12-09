@@ -23,7 +23,7 @@ export const spacesData = [
     hallImage: "/assets/04_hall_agasthya/hall_agasthya_grand_hall_overview_02.jpeg",
     coverImage: "/assets/04_hall_agasthya/hall_agasthya_grand_hall_overview_02.jpeg",
 
-    // Comprehensive Gallery (Real Authentic Photos Only — Strictly No Cross-Hall Mixing)
+    // Comprehensive Gallery (Authentic Hall Agasthya Photos Only — Strictly Separated by Hall)
     gallery: [
       {
         src: "/assets/04_hall_agasthya/hall_agasthya_grand_hall_overview_02.jpeg",
@@ -42,7 +42,7 @@ export const spacesData = [
       },
       {
         src: "/assets/09_reception_engagement_stages/stage_better_together_neon_wide_shot.jpeg",
-        title: "Modern Neon Floral Ring Arch Stage for Sangeet & Receptions",
+        title: "Modern Neon Yellow Drapes Reception & Sangeet Stage",
         category: "Reception Stage"
       },
       {
@@ -51,19 +51,29 @@ export const spacesData = [
         category: "Engagement Decor"
       },
       {
-        src: "/assets/09_reception_engagement_stages/stage_floral_ring_arch_candle_rods_wide.jpeg",
-        title: "Warm Romantic Candle Wall Stage Illumination",
-        category: "Stage Lighting"
-      },
-      {
-        src: "/assets/09_reception_engagement_stages/stage_floral_ring_arch_edison_bulbs.jpeg",
-        title: "Edison Vintage Bulb Hanging Chandelier Stage Design",
-        category: "Contemporary Decor"
-      },
-      {
         src: "/assets/09_reception_engagement_stages/stage_haldi_mehendi_yellow_canopy_wisteria.jpeg",
-        title: "Festive Haldi & Mehendi Yellow Floral Stage",
+        title: "Festive Haldi & Mehendi Yellow Wisteria Stage",
         category: "Haldi / Mehendi"
+      },
+      {
+        src: "/assets/10_cradle_and_birthday_decor/stage_cradle_naming_ceremony_lotus_swing.jpeg",
+        title: "Traditional Lotus Cradle Swing Ceremony (Barasala) Stage Setup",
+        category: "Cradle Ceremony"
+      },
+      {
+        src: "/assets/10_cradle_and_birthday_decor/birthday_sunshine_theme_nirvik_one_marquee.jpeg",
+        title: "Milestone 1st Birthday Sunshine Theme with 3D ONE Marquee Letters",
+        category: "1st Birthday"
+      },
+      {
+        src: "/assets/10_cradle_and_birthday_decor/birthday_event_aisle_balloon_pillars_live.jpeg",
+        title: "Dressed Celebration Aisle Entry with Balloon Pillars",
+        category: "Aisle Decoration"
+      },
+      {
+        src: "/assets/10_cradle_and_birthday_decor/birthday_cocomelon_theme_viyaan_stage.jpeg",
+        title: "Themed Milestone Birthday Stage Setup with Seating Rows",
+        category: "Thematic Birthday"
       }
     ],
 
@@ -73,21 +83,20 @@ export const spacesData = [
     capacityDisplay: "Capacity: Maximum 400 Guests",
     capacities: {
       maxCapacity: "Maximum 400 Guests",
-      floorArea: "3,800 sq. ft. Celebration Floor",
-      stageSize: "28 ft × 14 ft Elevated Stage",
+      floorArea: "4,850 sq. ft. Celebration Floor",
+      stageSize: "24 ft Wide Elevated Stage",
       cooling: "1st Floor · Central Multi-Zone A/C"
     },
 
     // Spatial & Technical Specifications
-    dimensions: "3,800 sq.ft • Max 400 Guests",
+    dimensions: "4,850 sq.ft • Max 400 Guests",
     specs: {
-      floorArea: "3,800 sq. ft. thoughtfully partitioned celebration floor",
-      ceilingHeight: "14 ft clear height with linear LED profiles",
-      stageDimensions: "28 ft (Width) × 14 ft (Depth) × 2.5 ft (Height)",
+      floorArea: "4,850 sq. ft. thoughtfully partitioned celebration floor",
+      ceilingHeight: "12 ft clear height with linear LED profiles",
+      stageDimensions: "24 ft wide elevated stage",
       cooling: "Central multi-zone climate control with continuous air circulation",
       flooring: "Polished Italian-style vitrified tiles for seamless dance performances",
       powerBackup: "100% continuous DG Generator backup system",
-      greenRooms: "1 Executive VIP Air-Conditioned Green Room with attached vanity",
       acoustics: "Studio-tuned acoustic treatment optimized for live music and DJ sets",
       lighting: "Multi-directional warm white LED wash fixtures and moving head stage lighting"
     },
@@ -102,24 +111,21 @@ export const spacesData = [
     ],
 
     highlights: [
-      "Optimized stage with professional DJ console wiring and performance sound capabilities",
+      "Optimized 24-ft wide stage with professional DJ console wiring and performance sound capabilities",
       "Contemporary interior architecture featuring warm wood accents and linear lighting",
       "Seamless integration with modern decor concepts like neon signage and floral arches",
-      "Dedicated VIP Green Room for quick wardrobe changes during sangeet dance numbers",
       "Direct transit corridor to the on-premise car parking and illuminated grand entrance"
     ],
     features: [
       "Maximum capacity: 400 guests",
-      "Acoustic false ceiling with multi-directional lighting fixtures",
-      "Spacious performance stage for sangeet dance choreography",
-      "1 Executive VIP air-conditioned green room with attached vanity",
+      "12 ft acoustic false ceiling with multi-directional lighting fixtures",
+      "Dedicated 24 ft performance stage for sangeet choreography and events",
       "Independent climate control and full generator backup",
       "Seamless connectivity to on-premise car parking"
     ],
 
     amenities: [
       { name: "Central Climate Control", desc: "Rapid cooling system tailored for active dance parties and gatherings", icon: "Snowflake" },
-      { name: "1 VIP Green Suite", desc: "Air-conditioned green room with private mirror and dress changing area", icon: "DoorClosed" },
       { name: "Performance Audio", desc: "Surround sound infrastructure with digital mixer and dual wireless mics", icon: "Volume2" },
       { name: "Party Stage Illumination", desc: "DMX controlled stage lighting with RGB washes and spotlighting", icon: "Lightbulb" },
       { name: "100% Power Generator", desc: "Automatic generator backup keeping the music and A/C uninterrupted", icon: "Zap" },
@@ -127,7 +133,7 @@ export const spacesData = [
       { name: "Ample Guest Parking", desc: "Convenient parking facilities with security supervision", icon: "Car" }
     ],
 
-    description: "Named after the venerated Sage Agasthya, this versatile hall blends ceremonial warmth with contemporary celebratory energy. With an open floor plan of 3,800 square feet on the first floor accommodating up to 400 guests, Hall Agasthya is designed for high-spirited celebrations where dance, music, and elegance coalesce. Featuring an acoustically treated ceiling, dynamic stage lighting, and flexible floor layouts for cabaret or theatre seating, it is the premier choice for memorable Sangeet dance parties, glamorous engagement ceremonies, and sophisticated evening banquets."
+    description: "Named after the venerated Sage Agasthya, this versatile hall blends ceremonial warmth with contemporary celebratory energy. With an open floor plan of 4,850 square feet and a 12-foot acoustic ceiling on the first floor accommodating up to 400 guests, Hall Agasthya is designed for high-spirited celebrations where dance, music, and elegance coalesce. Featuring a 24-foot stage, dynamic stage lighting, and flexible floor layouts for cabaret or theatre seating, it is the premier choice for memorable Sangeet dance parties, glamorous engagement ceremonies, and sophisticated evening banquets."
   },
   {
     id: "hall-vasishta",
@@ -143,7 +149,7 @@ export const spacesData = [
     hallImage: "/assets/06_main_hall_seating/main_hall_grand_overview_chandeliers_aisle.jpeg",
     coverImage: "/assets/06_main_hall_seating/main_hall_grand_overview_chandeliers_aisle.jpeg",
 
-    // Comprehensive Gallery (Real Authentic Photos Only — Strictly No Cross-Hall Mixing)
+    // Comprehensive Gallery (Authentic Hall Vasishta Photos Only — No Dining Hall or Mini Hall Mixing)
     gallery: [
       {
         src: "/assets/06_main_hall_seating/main_hall_grand_overview_chandeliers_aisle.jpeg",
@@ -152,7 +158,7 @@ export const spacesData = [
       },
       {
         src: "/assets/05_hall_vasishta/hall_vasishta_auditorium_sofas_entrance_01.jpeg",
-        title: "Grand Auditorium Entrance with S.S Convention Crest & Plush Seating",
+        title: "Grand Auditorium Entrance with S.S Convention Hall Vasishta Glass Doors & Seating",
         category: "Hall Entrance"
       },
       {
@@ -162,33 +168,23 @@ export const spacesData = [
       },
       {
         src: "/assets/05_hall_vasishta/hall_vasishta_stage_left_floral_mandap_04.jpeg",
-        title: "Stage Perspective with Traditional Floral Mandap & Acoustic Baffles",
+        title: "Stage Perspective with Traditional Floral Mandap & Dressed Banquet Chairs",
         category: "Stage Architecture"
       },
       {
-        src: "/assets/06_main_hall_seating/main_hall_seating_lotus_stage_backdrop_07.jpeg",
-        title: "Auspicious Lotus Stage Backdrop & Central Crystal Chandelier",
-        category: "Stage Backdrop"
-      },
-      {
-        src: "/assets/06_main_hall_seating/main_hall_seating_front_vip_sofas_overview_05.jpeg",
-        title: "Front Row Sovereign Gold VIP Sofas with Unobstructed Sightlines",
-        category: "VIP Seating"
-      },
-      {
         src: "/assets/06_main_hall_seating/main_hall_aisle_view_towards_stage.jpeg",
-        title: "Regal 70-Foot Central Bridal Aisle Looking Towards the Grand Stage",
+        title: "Regal Central Bridal Aisle Looking Towards the Floral Ring Stage",
         category: "Bridal Aisle"
       },
       {
-        src: "/assets/06_main_hall_seating/main_hall_seating_chandelier_close_02.jpeg",
-        title: "Double-Tier Golden Crystal Chandelier Architectural Perspective",
-        category: "Lighting & Ceiling"
+        src: "/assets/06_main_hall_seating/main_hall_guest_seating_rows_facing_stage.jpeg",
+        title: "Dressed Chair Seating Perspective Facing the Ceremony Stage",
+        category: "Guest Seating"
       },
       {
-        src: "/assets/06_main_hall_seating/main_hall_seating_entrance_portal_wide_04.jpeg",
-        title: "Grand Double Door Foyer Portal Entering Hall Vasishta",
-        category: "Entrance Portal"
+        src: "/assets/09_reception_engagement_stages/stage_floral_ring_arch_royal_sofa_clean.jpeg",
+        title: "Evening Luxury Floral Ring Arch Stage with Edison Bulbs & Velvet Sofa",
+        category: "Reception Setup"
       },
       {
         src: "/assets/08_wedding_mandap_and_rituals/traditional_wedding_mandap_carved_pillars.jpeg",
@@ -196,14 +192,14 @@ export const spacesData = [
         category: "Wedding Mandap"
       },
       {
+        src: "/assets/08_wedding_mandap_and_rituals/traditional_wedding_mandap_wide_stage.jpeg",
+        title: "Full Panorama of Carved Wedding Mandap Stage",
+        category: "Mandap Stage"
+      },
+      {
         src: "/assets/08_wedding_mandap_and_rituals/wedding_rituals_groom_priests_balaji_mandap.jpeg",
         title: "Sacred Muhurtham Vedic Rituals on Stage with Priests",
         category: "Ceremony Stage"
-      },
-      {
-        src: "/assets/09_reception_engagement_stages/stage_floral_ring_arch_royal_sofa_clean.jpeg",
-        title: "Evening Luxury Reception Stage Setup with Velvet Couch",
-        category: "Reception Setup"
       }
     ],
 
@@ -213,21 +209,20 @@ export const spacesData = [
     capacityDisplay: "Capacity: Maximum 600 Guests",
     capacities: {
       maxCapacity: "Maximum 600 Guests",
-      floorArea: "5,500+ sq. ft. Clear-Span Hall",
-      stageSize: "38 ft × 18 ft Ceremonial Stage",
+      floorArea: "4,850 sq. ft. Clear-Span Hall",
+      stageSize: "24 ft Wide Ceremonial Stage",
       cooling: "2nd Floor · Central Daikin Cassette A/C"
     },
 
     // Spatial & Technical Specifications
-    dimensions: "5,500+ sq.ft • Max 600 Guests",
+    dimensions: "4,850 sq.ft • Max 600 Guests",
     specs: {
-      floorArea: "5,500+ sq. ft. unobstructed pillar-free clear span",
-      ceilingHeight: "16 ft clear height with acoustic false ceiling",
-      stageDimensions: "38 ft (Width) × 18 ft (Depth) × 3.5 ft (Height)",
+      floorArea: "4,850 sq. ft. unobstructed pillar-free clear span",
+      ceilingHeight: "12 ft clear height with acoustic false ceiling",
+      stageDimensions: "24 ft wide ceremonial stage",
       cooling: "Centralized Daikin Cassette Air Conditioning with high-CFM multi-point circulation",
       flooring: "High-gloss Italian vitrified mirror-finish tiles with zero glare",
       powerBackup: "100% DG Generator backup with seamless auto-transfer switch (0-second blackout)",
-      greenRooms: "2 Executive VIP AC Suites (Bride Suite & Groom Suite) with private vanity & attached washrooms",
       acoustics: "Acoustic absorption wall panels & ceiling baffles for feedback-free Vedic chanting",
       lighting: "Double-tier golden crystal chandeliers, DMX intelligent stage spot lighting & warm ambient LED coves"
     },
@@ -242,9 +237,8 @@ export const spacesData = [
     ],
 
     highlights: [
-      "Monumental 38-ft wide stage capable of accommodating large 40-member family photo groups",
+      "Spacious 24-ft wide stage framed cleanly for grand mandaps and family photography groups",
       "Expansive 70-ft central aisle designed for dramatic bridal walks and royal entry palanquins",
-      "Two dedicated VIP green room suites with private access directly to the backstage",
       "Double-tier sparkling crystal chandeliers creating a warm, golden celebratory glow",
       "Dedicated high-speed elevator and internal staircase directly linking to the Dining Floor",
       "Auspicious entrance foyer featuring the Lord Venkateswara and serene Buddha water fountain"
@@ -252,15 +246,14 @@ export const spacesData = [
     features: [
       "Maximum capacity: 600 guests",
       "Centralized Daikin Cassette Air Conditioning throughout",
-      "Double-tier crystal chandeliers & cove illumination",
+      "Double-tier crystal chandeliers & 12 ft acoustic ceiling",
       "Wide red-carpet center aisle for grand bridal walks",
-      "Direct backstage access to private Bride & Groom suites",
+      "24 ft wide ceremonial stage for traditional mandapam settings",
       "Dedicated high-speed elevator linking to the Dining Floor"
     ],
 
     amenities: [
       { name: "Central Cassette A/C", desc: "Continuous climate control maintaining 22°C even during peak summer", icon: "Snowflake" },
-      { name: "2 Luxury Green Rooms", desc: "Private suites with vanity mirrors, attached washrooms, and wardrobe storage", icon: "DoorClosed" },
       { name: "Acoustic Sound System", desc: "JBL audio infrastructure with Shure wireless handheld and lapel mics", icon: "Volume2" },
       { name: "Theatrical Truss Lighting", desc: "Warm white profile spots, RGB LED stage washes, and halo backlights", icon: "Lightbulb" },
       { name: "100% Generator Backup", desc: "Heavy-duty soundproof DG generator ensuring zero interruption", icon: "Zap" },
@@ -269,7 +262,7 @@ export const spacesData = [
       { name: "Wheelchair Accessible", desc: "Ramp access at main entrance and elevator access to all levels", icon: "Accessibility" }
     ],
 
-    description: "Hall Vasishta is the crowning jewel of S.S Convention Hall. Named after the revered Vedic Sage Vasishta, this venue represents architectural grandeur and celebratory elegance for up to 600 guests. Spanning over 5,500 square feet of pillar-free space on the second floor, it features magnificent double-tier crystal chandeliers, high-gloss Italian tile flooring with mirror reflections, and an expansive 70-foot central aisle for unforgettable bridal processions. Equipped with an expansive 38-foot stage, dedicated VIP bride & groom green suites, and centralized cassette air-conditioning, Hall Vasishta provides a royal sanctuary for life's most sacred vows."
+    description: "Hall Vasishta is the crowning jewel of S.S Convention Hall. Named after the revered Vedic Sage Vasishta, this venue represents architectural grandeur and celebratory elegance for up to 600 guests. Spanning 4,850 square feet of pillar-free space on the second floor with a 12-foot clear acoustic ceiling, it features magnificent double-tier crystal chandeliers, high-gloss Italian tile flooring with mirror reflections, and an expansive central aisle for unforgettable bridal processions. Equipped with a 24-foot ceremonial stage and centralized cassette air-conditioning, Hall Vasishta provides a royal sanctuary for life's most sacred vows."
   },
   {
     id: "hall-koundinya",
@@ -285,11 +278,11 @@ export const spacesData = [
     hallImage: "/assets/06_hall_koundinya/hall_koundinya_mini_hall_aisle_stage_01.jpeg",
     coverImage: "/assets/06_hall_koundinya/hall_koundinya_mini_hall_aisle_stage_01.jpeg",
 
-    // Comprehensive Gallery (Real Authentic Photos Only — Strictly No Cross-Hall Mixing)
+    // Comprehensive Gallery (Authentic Hall Koundinya Photos Only — Strictly Verified Mini Hall Shots)
     gallery: [
       {
         src: "/assets/06_hall_koundinya/hall_koundinya_mini_hall_aisle_stage_01.jpeg",
-        title: "Hall Koundinya Central Aisle, Chandelier & Auspicious Bird Mural Stage",
+        title: "Hall Koundinya Central Aisle, Crystal Chandeliers & Milestone Stage",
         category: "Mini Hall Seating"
       },
       {
@@ -299,27 +292,17 @@ export const spacesData = [
       },
       {
         src: "/assets/06_hall_koundinya/hall_koundinya_mini_hall_sign_side_view_03.jpeg",
-        title: "Boutique Hall Side View with Official Mini Hall Architectural Signage",
+        title: "Hall Koundinya Side Perspective Showing Official Entrance Doors",
         category: "Hall Architecture"
       },
       {
-        src: "/assets/10_cradle_and_birthday_decor/stage_cradle_naming_ceremony_lotus_swing.jpeg",
-        title: "Traditional Cradle Ceremony (Barasala) with Lotus Swing Stage",
-        category: "Cradle Ceremony"
-      },
-      {
-        src: "/assets/10_cradle_and_birthday_decor/birthday_sunshine_theme_nirvik_one_marquee.jpeg",
-        title: "Milestone 1st Birthday Sunshine Theme with 3D ONE Marquee Letters",
-        category: "1st Birthday"
-      },
-      {
-        src: "/assets/10_cradle_and_birthday_decor/birthday_event_aisle_balloon_pillars_live.jpeg",
-        title: "Festive Aisle Entry with Balloon Pillars & Custom Cutouts",
-        category: "Aisle Decoration"
+        src: "/assets/06_main_hall_seating/mini_hall_seating_central_aisle_stage.jpeg",
+        title: "Hall Koundinya Dressed Seating Aisle with Birthday Stage Decor",
+        category: "Birthday Celebration"
       },
       {
         src: "/assets/10_cradle_and_birthday_decor/birthday_ocean_under_the_sea_theme_stage.jpeg",
-        title: "Under The Sea Ocean Blue Theme Setup with Balloon Arches",
+        title: "Under The Sea Ocean Blue Theme Stage in Hall Koundinya",
         category: "Thematic Birthday"
       }
     ],
@@ -330,21 +313,20 @@ export const spacesData = [
     capacityDisplay: "Capacity: Maximum 250 Guests",
     capacities: {
       maxCapacity: "Maximum 250 Guests",
-      floorArea: "2,200 sq. ft. Boutique Hall",
-      stageSize: "20 ft × 12 ft Milestone Stage",
+      floorArea: "4,850 sq. ft. Boutique Hall",
+      stageSize: "16 ft Wide Milestone Stage",
       cooling: "3rd Floor · Silent Cassette A/C"
     },
 
     // Spatial & Technical Specifications
-    dimensions: "2,200 sq.ft • Max 250 Guests",
+    dimensions: "4,850 sq.ft • Max 250 Guests",
     specs: {
-      floorArea: "2,200 sq. ft. intimate boutique floor",
-      ceilingHeight: "12.5 ft clear height with architectural wood slat styling",
-      stageDimensions: "20 ft (Width) × 12 ft (Depth) × 2 ft (Height)",
+      floorArea: "4,850 sq. ft. intimate boutique floor",
+      ceilingHeight: "12 ft clear height with architectural wood slat styling",
+      stageDimensions: "16 ft wide milestone stage",
       cooling: "High-speed dual cassette air conditioning with silent operation",
       flooring: "Premium non-slip vitrified tiles safe for elderly guests and toddlers",
       powerBackup: "100% automatic generator backup support",
-      greenRooms: "VIP waiting lounge with baby changing and comfortable seating",
       acoustics: "Linear wood slat ceiling dampening echo for clear speech and family videos",
       lighting: "Warm architectural downlights, adjustable track spots & cake spotlight"
     },
@@ -359,24 +341,22 @@ export const spacesData = [
     ],
 
     highlights: [
-      "Modern architectural linear wood slat ceiling providing warmth and superior sound clarity",
-      "Dedicated raised stage platform ideal for cradle installations, cake-cutting tables, and photo backdrops",
+      "Modern architectural 12-ft linear wood slat ceiling providing warmth and superior sound clarity",
+      "Dedicated 16-ft milestone stage ideal for cradle installations, cake-cutting tables, and photo backdrops",
       "Compact, cozy layout ensuring all family members stay closely connected during rituals",
       "Plug-and-play multimedia system for displaying baby photo montages, family videos, and music",
       "Direct adjacent access to the reception lounge and assistance helpdesk"
     ],
     features: [
       "Maximum capacity: 250 guests",
-      "Modern wood slat ceiling with architectural linear lighting",
-      "Dedicated stage area for cake cutting, cradles, and sound",
-      "Separate VIP waiting lounge with plush seating",
+      "Modern 12 ft wood slat ceiling with architectural linear lighting",
+      "Dedicated 16 ft stage area for cake cutting, cradles, and sound",
       "High-speed climate control and acoustic dampening",
       "Convenient photo-booth and baby milestone decor space"
     ],
 
     amenities: [
       { name: "Silent Cassette A/C", desc: "Rapid cooling climate control that stays completely whisper-quiet", icon: "Snowflake" },
-      { name: "Family Waiting Lounge", desc: "Comfortable plush seating area with baby-care convenience", icon: "DoorClosed" },
       { name: "Speech & Music PA", desc: "Clear vocal microphone setup and Bluetooth connectivity for family playlists", icon: "Volume2" },
       { name: "Spotlight for Cake Cutting", desc: "Focused lighting on the center stage for high-quality photography", icon: "Lightbulb" },
       { name: "100% Generator Backup", desc: "Seamless generator changeover preventing ceremony pauses", icon: "Zap" },
@@ -384,7 +364,7 @@ export const spacesData = [
       { name: "Dedicated Helpdesk", desc: "Staff assistance counter right outside the hall for guest queries", icon: "HelpCircle" }
     ],
 
-    description: "Hall Koundinya is an intimate and stylish boutique banquet space named after the revered Sage Koundinya. Crafted specifically for heartwarming family milestones on the third floor for up to 250 guests, this 2,200 square foot venue features contemporary vertical wood slat ceilings, warm linear chandeliers, and custom acoustic dampening. Whether you are welcoming a newborn in a traditional Cradle Ceremony (Barasala), celebrating a child's milestone 1st birthday with vibrant marquee decor, or hosting an auspicious Upanayanam, Hall Koundinya envelops your loved ones in intimacy, comfort, and luxury."
+    description: "Hall Koundinya is an intimate and stylish boutique banquet space named after the revered Sage Koundinya. Crafted specifically for heartwarming family milestones on the third floor for up to 250 guests, this 4,850 square foot venue features contemporary vertical wood slat ceilings at 12 ft clear height, a 16-foot milestone stage, warm linear chandeliers, and custom acoustic dampening. Whether you are welcoming a newborn in a traditional Cradle Ceremony (Barasala), celebrating a child's milestone 1st birthday with vibrant marquee decor, or hosting an auspicious Upanayanam, Hall Koundinya envelops your loved ones in intimacy, comfort, and luxury."
   },
   {
     id: "dining-hall",
@@ -400,7 +380,7 @@ export const spacesData = [
     hallImage: "/assets/07_dining_hall/dining_hall_round_tables_maroon_gold.jpeg",
     coverImage: "/assets/07_dining_hall/dining_hall_round_tables_maroon_gold.jpeg",
 
-    // Comprehensive Gallery (Real Authentic Photos Only)
+    // Comprehensive Gallery (Real Authentic Dining Floor & Buffet Photos)
     gallery: [
       {
         src: "/assets/07_dining_hall/dining_hall_round_tables_maroon_gold.jpeg",
@@ -411,6 +391,21 @@ export const spacesData = [
         src: "/assets/07_dining_hall/dining_hall_buffet_counter_chafing_dishes_01.jpeg",
         title: "Stainless Steel Commercial Buffet Counter with Chafing Dishes & Italian Marble Wall",
         category: "Buffet Setup"
+      },
+      {
+        src: "/assets/06_main_hall_seating/main_hall_seating_entrance_portal_wide_04.jpeg",
+        title: "Dining Hall Portal Entrance, Plate Counter & Buffet Chafing Wing",
+        category: "Dining Portal"
+      },
+      {
+        src: "/assets/06_main_hall_seating/main_hall_seating_front_vip_sofas_overview_05.jpeg",
+        title: "Dining Floor Seating & Parallel Buffet Serving Area",
+        category: "Dining Seating"
+      },
+      {
+        src: "/assets/06_main_hall_seating/main_hall_seating_lotus_stage_backdrop_07.jpeg",
+        title: "Dining Hall Lotus Backdrop & Chandelier Perspective",
+        category: "Dining Hall View"
       },
       {
         src: "/assets/03_food_and_catering_menus/menu_06_premium_non_veg_200pax.jpeg",

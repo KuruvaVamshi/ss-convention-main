@@ -26,9 +26,9 @@ export const galleryItems = [
   },
   {
     id: 4,
-    title: "Architectural Golden Chandelier Ceiling Perspective",
+    title: "Swarna Bhojanam Dining Wing – Chandelier & Lotus Wall Perspective",
     category: "hall",
-    categoryLabel: "Main Hall",
+    categoryLabel: "Dining Floor",
     image: "/assets/06_main_hall_seating/main_hall_seating_chandelier_perspective.jpeg",
     featured: false
   },

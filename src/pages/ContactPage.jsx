@@ -10,6 +10,8 @@ import Reveal from '../components/Reveal';
 import SectionHeader from '../components/SectionHeader';
 import GoogleReviewsMapSection from '../components/GoogleReviewsMapSection';
 import ResponsiveImage from '../components/ResponsiveImage';
+import CateringSelector from '../components/CateringSelector';
+import { cateringMenus } from '../data/menusData';
 
 const eventTypes = [
   'Wedding / Muhurtham',
@@ -18,19 +20,13 @@ const eventTypes = [
   '1st Milestone Birthday',
   'Cradle (Barasala)',
   'Sangeet & Corporate',
+  'Other',
 ];
 
 const slots = [
   { id: 'Lunch (09:00 AM - 03:00 PM)', title: 'Lunch', time: '09:00 AM – 03:00 PM' },
   { id: 'Dinner (05:00 PM - 11:00 PM)', title: 'Dinner', time: '05:00 PM – 11:00 PM' },
   { id: 'Full Day (Muhurtham & Reception)', title: 'Full day', time: 'Muhurtham & reception' },
-];
-
-const menus = [
-  'Standard South Indian Veg',
-  'Royal Special Veg Banquet',
-  'Premium Hyderabadi Dum Biryani',
-  'Imperial Royal Mutton Biryani',
 ];
 
 const travelDistances = [
@@ -63,14 +59,18 @@ export default function ContactPage() {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [eventType, setEventType] = useState(eventTypes[0]);
+  const [customEventType, setCustomEventType] = useState('');
   const [date, setDate] = useState('');
   const [slot, setSlot] = useState(slots[1].id);
   const [guests, setGuests] = useState(300);
   const [selectedHallId, setSelectedHallId] = useState('hall-agasthya');
-  const [menu, setMenu] = useState(menus[2]);
+  const [diet, setDiet] = useState('nonVeg');
+  const [menuId, setMenuId] = useState(cateringMenus.nonVeg[1].id);
   const [copied, setCopied] = useState(false);
 
   const hall = HALL_OPTIONS.find((h) => h.id === selectedHallId) || HALL_OPTIONS[0];
+  const activeMenuList = cateringMenus[diet] || cateringMenus.nonVeg;
+  const selectedMenu = activeMenuList.find((m) => m.id === menuId) || activeMenuList[0];
   const today = new Date().toISOString().split('T')[0];
 
   const handleGuestsDelta = (delta) => {
@@ -101,7 +101,9 @@ export default function ContactPage() {
         confetti({ particleCount: 90, spread: 95, origin: { y: 0.6 }, colors: ['#FFDF73', '#D4AF37', '#FFF9E6', '#FFD700', '#E63946'] });
       })
       .catch(() => {});
-    const message = `Namaste SS Convention Hall Management,\n\nI would like to inquire about booking my event:\n• Host Name: ${name || 'Valued Guest'}\n• Contact Number: ${phone || 'Not provided'}\n• Occasion: ${eventType}\n• Expected Guests: ${guests} Pax\n• Selected Hall: ${hall.name} (${hall.capacity})\n• Preferred Date: ${date || 'Date to be discussed'}\n• Time Slot: ${slot}\n• Preferred Catering: ${menu}\n\nPlease verify auspicious date availability and provide the complete quotation and package brochure. Thank you!`;
+    const resolvedOccasion = eventType === 'Other' ? (customEventType.trim() || 'Other Function') : eventType;
+    const dietaryLabel = diet === 'veg' ? 'Veg (Pure Vegetarian)' : 'Non-Veg';
+    const message = `Namaste SS Convention Hall Management,\n\nI would like to inquire about booking my event:\n• Host Name: ${name || 'Valued Guest'}\n• Contact Number: ${phone || 'Not provided'}\n• Occasion: ${resolvedOccasion}\n• Expected Guests: ${guests} Pax\n• Selected Hall: ${hall.name} (${hall.capacity})\n• Preferred Date: ${date || 'Date to be discussed'}\n• Time Slot: ${slot}\n• Dietary Preference: ${dietaryLabel}\n• Preferred Catering: ${selectedMenu.title} (Min ${selectedMenu.minPax} Pax)\n\nPlease verify auspicious date availability and provide the complete quotation and package brochure. Thank you!`;
     setTimeout(() => {
       window.open(`https://wa.me/${venueData.whatsappNumber}?text=${encodeURIComponent(message)}`, '_blank');
     }, 350);
@@ -171,7 +173,7 @@ export default function ContactPage() {
                       type="button"
                       onClick={() => setEventType(t)}
                       aria-pressed={eventType === t}
-                      className={`px-4 py-2 rounded-full text-sm border transition-colors ${
+                      className={`px-4 py-2 rounded-full text-sm border transition-colors cursor-pointer ${
                         eventType === t
                           ? 'bg-gradient-to-r from-[#B8860B] via-[#EED9A6] to-[#C5A059] text-[#1C0409] border-transparent font-semibold'
                           : 'border-[#D4AF37]/35 text-mocha hover:text-latte hover:border-[#D4AF37]/70'
@@ -181,6 +183,19 @@ export default function ContactPage() {
                     </button>
                   ))}
                 </div>
+                {eventType === 'Other' && (
+                  <div className="mt-3 animate-panel-drop">
+                    <input
+                      type="text"
+                      required
+                      value={customEventType}
+                      onChange={(e) => setCustomEventType(e.target.value)}
+                      placeholder="Write your occasion (e.g. Half-Saree, Anniversary)"
+                      aria-label="Custom occasion or function name"
+                      className={field}
+                    />
+                  </div>
+                )}
               </fieldset>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -247,14 +262,16 @@ export default function ContactPage() {
                 </div>
               </fieldset>
 
-              <label className="block">
-                <span className="text-xs tracking-[0.2em] uppercase text-amber-300">Preferred catering</span>
-                <select className={`${field} mt-2`} value={menu} onChange={(e) => setMenu(e.target.value)}>
-                  {menus.map((m) => (
-                    <option key={m} value={m}>{m}</option>
-                  ))}
-                </select>
-              </label>
+              <CateringSelector
+                diet={diet}
+                menuId={menuId}
+                onDietChange={(nextDiet, defaultMenuId) => {
+                  setDiet(nextDiet);
+                  setMenuId(defaultMenuId);
+                }}
+                onMenuChange={setMenuId}
+                selectClassName={field}
+              />
 
               <button type="submit" className="btn-gold w-full sm:w-auto">
                 <MessageSquare className="w-4 h-4" /> Send enquiry on WhatsApp

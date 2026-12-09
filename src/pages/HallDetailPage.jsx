@@ -7,6 +7,8 @@ import {
   getHallById
 } from '../data/spacesData';
 import { venueData } from '../data/venueData';
+import { cateringMenus } from '../data/menusData';
+import CateringSelector from '../components/CateringSelector';
 import { telLink } from '../lib/contact';
 import { Users, Snowflake, Maximize2, Calendar, Phone, CheckCircle2, ArrowRight, ChevronLeft, ChevronRight, Sparkles, ShieldCheck, DoorClosed, Volume2, Lightbulb, Zap, UtensilsCrossed, Car, Accessibility, Flame, Droplets, HelpCircle, Eye, Building, Compass } from 'lucide-react';
 
@@ -43,9 +45,12 @@ export default function HallDetailPage({ onOpenLightbox }) {
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
-    eventType: 'Wedding & Reception',
+    eventType: 'Grand Wedding & Muhurtham',
+    customEventType: '',
     eventDate: '',
     guestCount: String(hall.maxCapacity || '400'),
+    diet: 'nonVeg',
+    menuId: cateringMenus.nonVeg[1].id,
     notes: ''
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -109,13 +114,22 @@ export default function HallDetailPage({ onOpenLightbox }) {
       return;
     }
 
+    const resolvedEventType = formData.eventType === 'Other'
+      ? (formData.customEventType.trim() || 'Other Function')
+      : formData.eventType;
+    const activeMenuList = cateringMenus[formData.diet] || cateringMenus.nonVeg;
+    const selectedMenu = activeMenuList.find((m) => m.id === formData.menuId) || activeMenuList[0];
+    const dietaryLabel = formData.diet === 'veg' ? 'Veg (Pure Vegetarian)' : 'Non-Veg';
+
     const message = `*SS Convention Hall Enquiry - ${hall.name}*\n\n` +
       `• *Name:* ${formData.name}\n` +
       `• *Phone:* ${formData.phone}\n` +
       `• *Selected Hall:* ${hall.name} (${hall.capacityDisplay})\n` +
-      `• *Event Type:* ${formData.eventType}\n` +
+      `• *Event Type:* ${resolvedEventType}\n` +
       `• *Expected Date:* ${formData.eventDate || 'To be decided'}\n` +
       `• *Expected Guests:* ${formData.guestCount}\n` +
+      `• *Dietary Preference:* ${dietaryLabel}\n` +
+      `• *Preferred Catering:* ${selectedMenu.title} (Min ${selectedMenu.minPax} Pax)\n` +
       `• *Special Notes:* ${formData.notes || 'None'}\n\n` +
       `Please provide availability and a royal booking estimate.`;
 
@@ -313,7 +327,7 @@ export default function HallDetailPage({ onOpenLightbox }) {
                 Stage Dimensions
               </span>
               <p className="font-cinzel text-lg sm:text-xl font-bold text-white">
-                {hall.specs?.stageDimensions?.split('×')[0] || 'Full Stage'}
+                {hall.capacities?.stageSize || hall.specs?.stageDimensions?.split('–')[0]?.trim() || 'Full Stage'}
               </p>
               <span className="text-[11px] text-amber-100/70">Theatrical Lighting Truss</span>
             </div>
@@ -538,7 +552,7 @@ export default function HallDetailPage({ onOpenLightbox }) {
                 </div>
                 <div className="flex justify-between py-2 border-b border-[#D4AF37]/20">
                   <span className="text-amber-200/80 font-medium">Clear Ceiling Height</span>
-                  <span className="text-white font-bold text-right">{hall.specs?.ceilingHeight || '16 ft'}</span>
+                  <span className="text-white font-bold text-right">{hall.specs?.ceilingHeight || '12 ft'}</span>
                 </div>
                 <div className="flex justify-between py-2 border-b border-[#D4AF37]/20">
                   <span className="text-amber-200/80 font-medium">Stage Dimensions</span>
@@ -552,13 +566,9 @@ export default function HallDetailPage({ onOpenLightbox }) {
                   <span className="text-amber-200/80 font-medium">Power Backup</span>
                   <span className="text-white font-bold text-right">{hall.specs?.powerBackup || '100% DG Backup'}</span>
                 </div>
-                <div className="flex justify-between py-2 border-b border-[#D4AF37]/20">
+                <div className="flex justify-between py-2">
                   <span className="text-amber-200/80 font-medium">Flooring</span>
                   <span className="text-white font-bold text-right">{hall.specs?.flooring || 'Italian Vitrified'}</span>
-                </div>
-                <div className="flex justify-between py-2">
-                  <span className="text-amber-200/80 font-medium">Green Rooms</span>
-                  <span className="text-white font-bold text-right">{hall.specs?.greenRooms || 'VIP Suites'}</span>
                 </div>
               </div>
 
@@ -810,6 +820,7 @@ export default function HallDetailPage({ onOpenLightbox }) {
                       <option value="Cradle Ceremony (Barasala)">Cradle Ceremony (Barasala)</option>
                       <option value="Half-Saree / Dhoti Ceremony">Half-Saree / Dhoti Ceremony</option>
                       <option value="Corporate Banquet / Meeting">Corporate Banquet / Meeting</option>
+                      <option value="Other">Other (Specify Your Function)</option>
                     </select>
                   </div>
 
@@ -826,6 +837,23 @@ export default function HallDetailPage({ onOpenLightbox }) {
                       className="w-full px-4 py-3 rounded-xl bg-[#28040B] border border-[#D4AF37]/40 text-white focus:outline-none focus:border-amber-400 transition-colors text-sm"
                     />
                   </div>
+
+                  {formData.eventType === 'Other' && (
+                    <div className="sm:col-span-2 animate-panel-drop">
+                      <label className="block text-xs font-bold text-amber-200 uppercase tracking-wider mb-2">
+                        Specify Your Event / Function *
+                      </label>
+                      <input
+                        type="text"
+                        name="customEventType"
+                        required
+                        value={formData.customEventType}
+                        onChange={handleInputChange}
+                        placeholder="e.g. Naming Ceremony, Anniversary, Upanayanam"
+                        className="w-full px-4 py-3 rounded-xl bg-black/40 border border-[#D4AF37]/40 text-white placeholder-amber-100/40 focus:outline-none focus:border-amber-400 transition-colors text-sm"
+                      />
+                    </div>
+                  )}
 
                   {/* Guest Count */}
                   <div>
@@ -852,6 +880,21 @@ export default function HallDetailPage({ onOpenLightbox }) {
                     </div>
                   </div>
                 </div>
+
+                {/* Preferred Catering Package */}
+                <CateringSelector
+                  diet={formData.diet}
+                  menuId={formData.menuId}
+                  onDietChange={(nextDiet, defaultMenuId) =>
+                    setFormData((prev) => ({ ...prev, diet: nextDiet, menuId: defaultMenuId }))
+                  }
+                  onMenuChange={(nextMenuId) =>
+                    setFormData((prev) => ({ ...prev, menuId: nextMenuId }))
+                  }
+                  label="Preferred Catering"
+                  labelClassName="block text-xs font-bold text-amber-200 uppercase tracking-wider"
+                  selectClassName="w-full px-4 py-3 rounded-xl bg-[#28040B] border border-[#D4AF37]/40 text-white focus:outline-none focus:border-amber-400 transition-colors text-sm"
+                />
 
                 {/* Notes */}
                 <div>
